@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+    <xacro:macro name="ur_to_camera" 
+                params="prefix
+                        package_name='ur5e_robotiq_description'
+                        parent
+                        rotation:=^|${0.0}"
+    >
+
+    <joint name="${prefix}ur_to_camera_adapter_joint" type="fixed">
+      <!-- The parent link must be read from the robot model it is attached to. -->
+      <parent link="${parent}"/>
+      <child link="${prefix}ur_to_camera_adapter_link"/>
+      <origin xyz="0 0 0" rpy="0 0 ${rotation}"/>
+    </joint>
+
+    <link name="${prefix}ur_to_camera_adapter_link">
+        <visual>
+          <origin xyz="0 0 0" rpy="0 0 0" />
+          <geometry>
+            <mesh filename="package://${package_name}/meshes/visual/ur_to_camera_adapter_rev2.dae"/>
+          </geometry>
+        </visual>
+        <collision>
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <geometry>
+            <mesh filename="package://${package_name}/meshes/collision/ur_to_camera_adapter_rev2_collision.stl"/>
+          </geometry>
+        </collision>
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="0.01"/>
+            <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+        </inertial>        
+    </link>
+
+  </xacro:macro>
+</robot>

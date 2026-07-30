@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro"> 
+
+    <xacro:macro name="rgbd_camera"
+                params="prefix
+                        package_name='ur5e_robotiq_camera'
+                        parent
+                        origin_xyz:='0 0 0.05'
+                        origin_rpy:='0 0 0'
+                        sim_ignition:='true'"
+    >
+
+        <!-- RGBD CAMERA -->
+        <joint name="${prefix}rgbd_camera_joint" type="fixed">
+            <origin xyz="${origin_xyz}" rpy="${origin_rpy}"/>
+            <parent link="${parent}"/>
+            <child link="${prefix}rgbd_camera_frame"/>
+        </joint>
+
+        <link name="${prefix}rgbd_camera_frame">
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <mesh filename="package://${package_name}/meshes/visual/d435.dae" scale="1.0 1.0 1.0"/>
+                </geometry>
+                <material name="white">
+                    <color rgba="0.9 0.9 0.9 1.0"/>
+                </material>
+            </visual>
+            <!-- <collision>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <geometry>
+                    <mesh filename="package://${package_name}/meshes/d435.dae" scale="1.0 1.0 1.0"/>
+                </geometry>
+            </collision> -->
+            <inertial>
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+                <mass value="0.1"/>
+                <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+            </inertial>
+        </link>
+        <joint name="${prefix}rgbd_camera_optical_joint" type="fixed">
+            <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+            <parent link="${prefix}rgbd_camera_frame"/>
+            <child link="${prefix}rgbd_camera_optical_frame"/>
+        </joint>
+        <link name="${prefix}rgbd_camera_optical_frame"/>
+
+        <xacro:if value="${sim_ignition}">
+            <gazebo reference="${prefix}rgbd_camera_frame">
+            <sensor name="${prefix}rgbd_camera" type="rgbd_camera">
+                <ignition_frame_id>${prefix}rgbd_camera_frame</ignition_frame_id>
+                <camera name="${prefix}rgbd_camera">
+                <horizontal_fov>1.3962634</horizontal_fov>
+                <lens>
+                    <intrinsics>
+                    <fx>762.7</fx>
+                    <fy>762.7</fy>
+                    <cx>640.0</cx>
+                    <cy>360.0</cy>
+                    <s>0</s>
+                    </intrinsics>
+                </lens>
+                <distortion>
+                    <k1>0.104207</k1>
+                    <k2>-0.255558</k2>
+                    <k3>0.128694</k3>
+                    <p1>0.000512</p1>
+                    <p2>0.000319</p2>
+                    <center>0.5 0.5</center>
+                </distortion>
+                <image>
+                    <width>1280</width>
+                    <height>720</height>
+                    <format>L8</format>
+                </image>
+                <clip>
+                    <near>0.01</near>
+                    <far>300</far>
+                </clip>
+                <depth_camera>
+                    <clip>
+                    <near>0.1</near>
+                    <far>10</far>
+                    </clip>
+                </depth_camera>
+                <noise>
+                    <type>gaussian</type>
+                    <mean>0</mean>
+                    <stddev>0.003</stddev>
+                </noise>
+                </camera>
+                <always_on>1</always_on>
+                <update_rate>10</update_rate>
+                <visualize>0</visualize>
+                <topic>${prefix}depth_camera</topic>
+            </sensor>
+            </gazebo>
+
+            <gazebo>
+                <plugin
+                filename="gz-sim-joint-state-publisher-system"
+                name="gz::sim::systems::JointStatePublisher">
+                </plugin>
+            </gazebo>
+        </xacro:if>
+
+    </xacro:macro>
+</robot>

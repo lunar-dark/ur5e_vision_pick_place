@@ -1,0 +1,15 @@
+# Custom UR arm spawn pose for this project
+# Overrides the default "ready" pose from ur_description/config/initial_positions.yaml
+#
+# Key design: upright pose (elbow bent 90°), arm tucked above base, away from camera FOV,
+# ensuring cubes are not occluded.
+#
+# Must match home_positions in gui_bridge_params.yaml,
+# otherwise the arm will jump from spawn pose to home pose at startup.
+
+shoulder_pan_joint: 0.0
+shoulder_lift_joint: -1.5708   # Shoulder lifted (vertical)
+elbow_joint: 1.5708            # Elbow bent 90° (forearm horizontal, away from cube FOV)
+wrist_1_joint: -1.5708         # Wrist pointing down
+wrist_2_joint: 0.0
+wrist_3_joint: 0.0

@@ -1,0 +1,21 @@
+object_detector:
+  ros__parameters:
+    camera_frame: "standalone_rgbd_camera_optical_frame"
+    target_frame: "world"
+
+    min_contour_area: 100 # Minimum contour area (px²) to filter noise; increase if cubes appear larger in image
+    morph_kernel_size: 3 # Morphological kernel radius; larger = stronger denoising but blurrier edges
+    max_depth_mm: 15000 # Maximum valid depth (mm); values above are discarded (sky, far background)
+    min_valid_depth_m: 0.1 # Minimum valid depth (m); values below are considered noise (camera housing reflections)
+
+    publish_debug: true # Publish annotated debug image to /detected_objects/debug_image
+    broadcast_tf: true # Broadcast cubeN -> world TF for each detected block
+    sort_axis: "x" # Sort axis: sort by X/Y/Z coordinate then rename to cube1/cube2/cube3
+    detect_rate_hz: 10.0 # Detection loop frequency (Hz)
+
+    color_names:
+      - "blue"
+      - "red"
+      - "green"
+    color_hsv_lower: [100, 100, 50, 0,  100, 50, 40, 100, 50]
+    color_hsv_upper: [130, 255, 255, 10, 255, 255, 80, 255, 255]

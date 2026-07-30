@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro" name="standalone_camera">
+  <xacro:include filename="$(find ur5e_robotiq_camera)/urdf/rgbd.urdf.xacro"/>
+
+  <xacro:arg name="sim_ignition" default="true"/>
+  <xacro:arg name="prefix" default=""/>
+  <xacro:arg name="camera_x" default="0.5"/>
+  <xacro:arg name="camera_y" default="0"/>
+  <xacro:arg name="camera_z" default="2"/>
+  <xacro:arg name="camera_roll" default="0"/>
+  <xacro:arg name="camera_pitch" default="1.5708"/>
+  <xacro:arg name="camera_yaw" default="0"/>
+
+  <link name="world"/>
+
+  <xacro:rgbd_camera
+    package_name="ur5e_robotiq_camera"
+    parent="world"
+    prefix="$(arg prefix)"
+    origin_xyz="$(arg camera_x) $(arg camera_y) $(arg camera_z)"
+    origin_rpy="$(arg camera_roll) $(arg camera_pitch) $(arg camera_yaw)"
+    sim_ignition="$(arg sim_ignition)"/>
+
+  <xacro:if value="$(arg sim_ignition)">
+    <gazebo reference="world">
+    </gazebo>
+  </xacro:if>
+</robot>

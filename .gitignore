@@ -1,0 +1,10 @@
+build/
+install/
+log/
+*.pyc
+__pycache__/
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store

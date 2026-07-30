@@ -1,0 +1,12 @@
+pick_and_place:
+  ros__parameters:
+    target_frame: "world"
+    drop_target_blue_x: 0.35
+    drop_target_blue_y: 0.30
+    drop_target_blue_z: 0.706 # Table surface at ~0.68, cube size 0.05, cube center at 0.706
+    drop_target_red_x: 0.50
+    drop_target_red_y: 0.30
+    drop_target_red_z: 0.706
+    drop_target_green_x: 0.65
+    drop_target_green_y: 0.30
+    drop_target_green_z: 0.706

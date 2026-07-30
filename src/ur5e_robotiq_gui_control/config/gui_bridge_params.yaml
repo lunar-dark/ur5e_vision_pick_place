@@ -1,0 +1,14 @@
+gui_bridge:
+  ros__parameters:
+    arm_joints:
+      - ur_robotiq_shoulder_pan_joint
+      - ur_robotiq_shoulder_lift_joint
+      - ur_robotiq_elbow_joint
+      - ur_robotiq_wrist_1_joint
+      - ur_robotiq_wrist_2_joint
+      - ur_robotiq_wrist_3_joint
+    gripper_joint: ur_robotiq_robotiq_85_left_knuckle_joint
+    home_positions: [0.0, -1.5708, 1.5708, -1.5708, 0.0, 0.0]   # Upright pose; must match initial_positions.yaml
+    publish_rate_hz: 10.0 # Control loop frequency (Hz)
+    trajectory_time_sec: 0.3 # Arm trajectory execution time (s); increased from 0.1 to reduce tracking error
+    gripper_max_rad: 0.8

@@ -1,0 +1,46 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    ur_manipulator_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    gripper_controller:
+      type: position_controllers/GripperActionController
+
+ur_manipulator_controller:
+  ros__parameters:
+    joints:
+      - ur_robotiq_shoulder_pan_joint
+      - ur_robotiq_shoulder_lift_joint
+      - ur_robotiq_elbow_joint
+      - ur_robotiq_wrist_1_joint
+      - ur_robotiq_wrist_2_joint
+      - ur_robotiq_wrist_3_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    state_publish_rate: 100.0
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: false
+    constraints:
+      stopped_velocity_tolerance: 0.2
+      goal_time: 0.0
+      # trajectory: max position error (rad) for each intermediate waypoint (tracking error)
+      # goal: max final position error (rad) to consider the trajectory complete
+      ur_robotiq_shoulder_pan_joint: { trajectory: 1.0, goal: 0.1 }
+      ur_robotiq_shoulder_lift_joint: { trajectory: 1.0, goal: 0.1 }
+      ur_robotiq_elbow_joint: { trajectory: 1.0, goal: 0.1 }
+      ur_robotiq_wrist_1_joint: { trajectory: 1.0, goal: 0.1 }
+      ur_robotiq_wrist_2_joint: { trajectory: 1.0, goal: 0.1 }
+      ur_robotiq_wrist_3_joint: { trajectory: 1.0, goal: 0.1 }
+
+gripper_controller:
+  ros__parameters:
+    joint: ur_robotiq_robotiq_85_left_knuckle_joint
+    allow_stalling: false
